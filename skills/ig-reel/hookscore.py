@@ -28,6 +28,9 @@ Usage
   python3 hookscore.py --hook "I lost $18,000 on one missing contract."
   pbpaste | python3 hookscore.py -
   python3 hookscore.py hooks.txt --json
+
+Use it as a filter, not a gate: it reliably flags weak openers, and that is
+all. Picking between decent hooks is what Trial Reels are for.
 """
 
 import argparse
@@ -43,7 +46,8 @@ NUMBER_RE = re.compile(
     r"(?:%|k\b|x\b|hrs?\b|hours?\b|mins?\b|minutes?\b"  # without a unit
     r"|days?\b|weeks?\b|months?\b|years?\b)?",
     re.IGNORECASE)
-PROPER_RE = re.compile(r"(?<!^)\b[A-Z][a-z]{2,}\b")
+# Capitalised words that are not just starting a sentence.
+PROPER_RE = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{2,}\b")
 HASHTAG_RE = re.compile(r"(?:^|\s)#\w+")
 EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]")
 
@@ -168,11 +172,14 @@ def check_frontload(text):
     if not w:
         return 0.0, "empty"
     low = [x.lower().strip("'’") for x in w]
-    opener = " ".join(low[:2])
     penalty = 0
     hit_opener = None
     for weak in WEAK_OPENERS:
-        if opener.startswith(weak) or low[0] == weak:
+        # Whole words only. A prefix match made "yo" catch "You..." and
+        # "Your...", "so" catch "Someone...", "hi" catch "His..." and
+        # "it is" catch "It isn't...", and docked each of them 30 points.
+        parts = weak.split()
+        if low[:len(parts)] == parts:
             penalty, hit_opener = 30, weak
             break
     payload = None
@@ -223,7 +230,7 @@ def run(text):
     }
     flags = [msg for pattern, msg in DEALBREAKERS if pattern.search(text)]
     scores = [results[c][0] for c in CHECKS]
-    # The weakest property caps the hook, same logic as detect.py: one bad
+    # The weakest property caps the hook, same logic as stylescore.py: one bad
     # property is enough for the thumb to keep moving.
     overall = statistics.mean(scores) * 0.6 + min(scores) * 0.4 - len(flags) * 15
     overall = clamp(overall)
@@ -264,8 +271,9 @@ def render_table(rows, out=sys.stdout):
         print(f"        weakest: {r['weakest']} ({r['checks'][r['weakest']]['score']:.0f})", file=out)
         for f in r["flags"]:
             print(f"        dealbreaker: {f}", file=out)
-    print("\nShoot the top one. If the top one is under 50, none of these are the hook.\n",
-          file=out)
+    print("\nUnder 50 usually means a greeting, a preamble or nothing concrete: fix those."
+          "\nAbove that, this cannot tell a good hook from a great one. Test the top two"
+          "\nwith Trial Reels and let real viewers decide.\n", file=out)
 
 
 def main():
@@ -306,7 +314,7 @@ def main():
     else:
         render_table(sorted(payload, key=lambda r: -r["score"]))
 
-    sys.exit(0 if max(p["score"] for p in payload) >= 70 else 1)
+    # A low score is advice, not an error, so the exit code stays 0.
 
 
 if __name__ == "__main__":

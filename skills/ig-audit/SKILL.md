@@ -10,6 +10,13 @@ description: >-
 
 # ig-audit
 
+> **Paths.** `$SKILL_DIR` is this skill's own folder (Claude Code shows it as
+> the skill's base directory when the skill loads). `$IG_STATE_DIR` is the
+> user's state folder: the `IG_STATE_DIR` environment variable if it is set,
+> otherwise `~/.claude/instagram`. Ideally it is a git repo, so commit after
+> writing to it. On claude.ai, where files do not persist between chats, ask
+> the user to paste `voice.md` and hand back any file you would have written.
+
 The only honest source of what works for an account is that account. Every
 rule in every Instagram guide, including the ones in this pack, is a prior.
 The user's own last 30 posts are the evidence.
@@ -23,8 +30,11 @@ Ask for whichever the user has:
 - Or the retention graph for their best and worst recent reels. This one
   screenshot is worth more than the rest combined.
 - Or just the posts and their view counts, which is enough for a first pass.
+- Trial Reel results, if they ran any. A trial is the cleanest hook test there
+  is: same idea, two openings, shown to non-followers only. Compare hold at 3s
+  and sends between the pair before anything else.
 
-Also read `~/.claude/instagram/log.md` if it exists, since it records which
+Also read `$IG_STATE_DIR/reel-log.md` if it exists, since it records which
 hook formula each post used.
 
 ## What to actually measure

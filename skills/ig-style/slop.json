@@ -1,6 +1,7 @@
 {
   "version": "1.0",
-  "note": "Lexicon used by humanize.py and detect.py. Replacements are plain-English and keep the sentence grammatical. The last block of each list is Instagram-specific: caption and voiceover slop that does not show up on other platforms. Edit freely - it is meant to be yours.",
+  "note": "Lexicon used by clean.py and stylescore.py. Entries without an action are replaced automatically. Entries with \"action\": \"flag\" have real meanings too, so they are only reported for review and never counted against the style score. Put your own call to action, brand names and catchphrases in \"protect\" (or pass --protect) and nothing touches them. The last block of each list is Instagram-specific. Edit freely - it is meant to be yours.",
+  "protect": [],
   "invisible": [
     {
       "cp": "U+200B",
@@ -194,7 +195,9 @@
     {
       "find": "harness",
       "replace": "use",
-      "family": "verbs"
+      "family": "verbs",
+      "action": "flag",
+      "why": "climbing, dog and horse harnesses"
     },
     {
       "find": "embark on",
@@ -204,7 +207,9 @@
     {
       "find": "foster",
       "replace": "build",
-      "family": "verbs"
+      "family": "verbs",
+      "action": "flag",
+      "why": "fostering animals or children"
     },
     {
       "find": "facilitate",
@@ -214,12 +219,16 @@
     {
       "find": "showcase",
       "replace": "show",
-      "family": "verbs"
+      "family": "verbs",
+      "action": "flag",
+      "why": "an actual showcase event"
     },
     {
       "find": "unlock",
       "replace": "get",
-      "family": "verbs"
+      "family": "verbs",
+      "action": "flag",
+      "why": "unlocking a phone, a level, a door"
     },
     {
       "find": "elevate",
@@ -239,12 +248,16 @@
     {
       "find": "underscore",
       "replace": "show",
-      "family": "verbs"
+      "family": "verbs",
+      "action": "flag",
+      "why": "the character, in code"
     },
     {
       "find": "underscores",
       "replace": "shows",
-      "family": "verbs"
+      "family": "verbs",
+      "action": "flag",
+      "why": "the character, in code"
     },
     {
       "find": "cultivate",
@@ -254,17 +267,23 @@
     {
       "find": "amplify",
       "replace": "boost",
-      "family": "verbs"
+      "family": "verbs",
+      "action": "flag",
+      "why": "audio and music"
     },
     {
       "find": "curate",
       "replace": "pick",
-      "family": "verbs"
+      "family": "verbs",
+      "action": "flag",
+      "why": "galleries, museums, playlists"
     },
     {
       "find": "curated",
       "replace": "picked",
-      "family": "verbs"
+      "family": "verbs",
+      "action": "flag",
+      "why": "galleries, museums, playlists"
     },
     {
       "find": "empower",
@@ -284,17 +303,23 @@
     {
       "find": "robust",
       "replace": "solid",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "coffee, wine, flavour"
     },
     {
       "find": "seamless",
       "replace": "clean",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "seamless garments, seamless patterns"
     },
     {
       "find": "seamlessly",
       "replace": "cleanly",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "sewing and pattern design"
     },
     {
       "find": "pivotal",
@@ -309,7 +334,9 @@
     {
       "find": "vital",
       "replace": "important",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "vital signs, health accounts"
     },
     {
       "find": "comprehensive",
@@ -334,7 +361,9 @@
     {
       "find": "groundbreaking",
       "replace": "new",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "construction, literally"
     },
     {
       "find": "unparalleled",
@@ -374,52 +403,72 @@
     {
       "find": "holistic",
       "replace": "whole",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "a real term in wellness and medicine"
     },
     {
       "find": "bespoke",
       "replace": "custom",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "tailoring and furniture"
     },
     {
       "find": "innovative",
       "replace": "new",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "sometimes the right word"
     },
     {
       "find": "profound",
       "replace": "big",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "often the right word"
     },
     {
       "find": "remarkable",
       "replace": "notable",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "often the right word"
     },
     {
       "find": "compelling",
       "replace": "convincing",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "often the right word"
     },
     {
       "find": "tapestry",
       "replace": "mix",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "textile art"
     },
     {
       "find": "realm",
       "replace": "world",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "fantasy, gaming, history"
     },
     {
       "find": "landscape",
       "replace": "market",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "landscape photography, landscape design"
     },
     {
       "find": "journey",
       "replace": "process",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "travel accounts mean an actual journey"
     },
     {
       "find": "testament to",
@@ -429,17 +478,23 @@
     {
       "find": "cornerstone",
       "replace": "base",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "a literal cornerstone"
     },
     {
       "find": "beacon",
       "replace": "signal",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "a literal beacon"
     },
     {
       "find": "paradigm",
       "replace": "model",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "academic use"
     },
     {
       "find": "synergy",
@@ -449,7 +504,9 @@
     {
       "find": "ecosystem",
       "replace": "system",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "biology and nature accounts"
     },
     {
       "find": "treasure trove",
@@ -469,7 +526,9 @@
     {
       "find": "arsenal",
       "replace": "set",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "the football club"
     },
     {
       "find": "north star",
@@ -579,22 +638,30 @@
     {
       "find": "captivating",
       "replace": "interesting",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "often the right word"
     },
     {
       "find": "stunning",
       "replace": "good",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "often just accurate for a photo"
     },
     {
       "find": "breathtaking",
       "replace": "striking",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "often just accurate for a view"
     },
     {
       "find": "iconic",
       "replace": "known",
-      "family": "adjectives"
+      "family": "adjectives",
+      "action": "flag",
+      "why": "an actual icon, a landmark"
     },
     {
       "find": "must-have",
@@ -609,7 +676,9 @@
     {
       "find": "hidden gem",
       "replace": "good one",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "travel and food accounts"
     },
     {
       "find": "secret sauce",
@@ -629,7 +698,9 @@
     {
       "find": "hack",
       "replace": "trick",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "growth hack vs. a security hack"
     }
   ],
   "phrases": [
@@ -666,7 +737,9 @@
     {
       "find": "picture this",
       "replace": "",
-      "family": "openers"
+      "family": "openers",
+      "action": "flag",
+      "why": "can be a real setup line in a voiceover"
     },
     {
       "find": "imagine a world where",
@@ -706,12 +779,16 @@
     {
       "find": "what are your thoughts?",
       "replace": "",
-      "family": "closers"
+      "family": "closers",
+      "action": "flag",
+      "why": "a real question if it is your one ask"
     },
     {
       "find": "drop a comment below",
       "replace": "",
-      "family": "closers"
+      "family": "closers",
+      "action": "flag",
+      "why": "a real call to action if it is your one ask"
     },
     {
       "find": "at the end of the day",
@@ -786,12 +863,16 @@
     {
       "find": "save this for later",
       "replace": "",
-      "family": "closers"
+      "family": "closers",
+      "action": "flag",
+      "why": "a real call to action if it is your one ask"
     },
     {
       "find": "who's with me",
       "replace": "",
-      "family": "closers"
+      "family": "closers",
+      "action": "flag",
+      "why": "a real call to action if it is your one ask"
     },
     {
       "find": "stop scrolling",
@@ -826,17 +907,23 @@
     {
       "find": "nobody is talking about this",
       "replace": "few people do this",
-      "family": "openers"
+      "family": "openers",
+      "action": "flag",
+      "why": "the rewrite changes the claim; reword it yourself"
     },
     {
       "find": "no one is talking about this",
       "replace": "few people do this",
-      "family": "openers"
+      "family": "openers",
+      "action": "flag",
+      "why": "the rewrite changes the claim; reword it yourself"
     },
     {
       "find": "this changed everything",
       "replace": "this worked",
-      "family": "openers"
+      "family": "openers",
+      "action": "flag",
+      "why": "the rewrite changes the claim; reword it yourself"
     },
     {
       "find": "this is your sign to",
@@ -881,37 +968,51 @@
     {
       "find": "follow for more",
       "replace": "",
-      "family": "closers"
+      "family": "closers",
+      "action": "flag",
+      "why": "a real call to action if it is your one ask"
     },
     {
       "find": "hit follow for more",
       "replace": "",
-      "family": "closers"
+      "family": "closers",
+      "action": "flag",
+      "why": "a real call to action if it is your one ask"
     },
     {
       "find": "double tap if",
       "replace": "",
-      "family": "closers"
+      "family": "closers",
+      "action": "flag",
+      "why": "a real call to action if it is your one ask"
     },
     {
       "find": "tag someone who needs this",
       "replace": "",
-      "family": "closers"
+      "family": "closers",
+      "action": "flag",
+      "why": "a real call to action if it is your one ask"
     },
     {
       "find": "let me know in the comments",
       "replace": "",
-      "family": "closers"
+      "family": "closers",
+      "action": "flag",
+      "why": "a real call to action if it is your one ask"
     },
     {
       "find": "share this with someone who needs it",
       "replace": "",
-      "family": "closers"
+      "family": "closers",
+      "action": "flag",
+      "why": "a real call to action if it is your one ask"
     },
     {
       "find": "the algorithm loves",
       "replace": "Instagram pushes",
-      "family": "nouns"
+      "family": "nouns",
+      "action": "flag",
+      "why": "the rewrite changes the claim; reword it yourself"
     },
     {
       "find": "beat the algorithm",
@@ -959,7 +1060,7 @@
       "id": "triad",
       "regex": "(?i)\\b\\w+, \\w+, and \\w+\\.",
       "name": "Rule-of-three triad",
-      "fix": "Two items or four. Three is the model's default rhythm."
+      "fix": "Two items or four. Three in a row is the default rhythm and it reads as filler."
     },
     {
       "id": "rocket",
@@ -969,9 +1070,9 @@
     },
     {
       "id": "hashtag-wall",
-      "regex": "(?:#\\w+[ \\t]*){5,}",
-      "name": "Hashtag wall (5+)",
-      "fix": "Three hashtags. LinkedIn stopped rewarding the wall."
+      "regex": "(?:#\\w+[ \\t]*){6,}",
+      "name": "Hashtag wall (6+)",
+      "fix": "Five at most. Instagram caps a post at five, and a few specific ones beat a block."
     },
     {
       "id": "as-an-ai",
