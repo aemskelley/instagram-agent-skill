@@ -11,20 +11,27 @@ description: >-
 
 # ig-reel
 
+> **Paths.** `$SKILL_DIR` is this skill's own folder (Claude Code shows it as
+> the skill's base directory when the skill loads). `$IG_STATE_DIR` is the
+> user's state folder: the `IG_STATE_DIR` environment variable if it is set,
+> otherwise `~/.claude/instagram`. Ideally it is a git repo, so commit after
+> writing to it. On claude.ai, where files do not persist between chats, ask
+> the user to paste `voice.md` and hand back any file you would have written.
+
 Turns one raw idea into a Reel that somebody finishes.
 
 Two tools live in this folder and they both actually run. Use them. Do not
 eyeball the hook and do not guess at the length.
 
 ```bash
-python3 hookscore.py hooks.txt              # rank your hook options
-python3 hookscore.py --hook "one line"      # score a single one
-python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
+python3 "$SKILL_DIR/hookscore.py" hooks.txt              # rank your hook options
+python3 "$SKILL_DIR/hookscore.py" --hook "one line"      # score a single one
+python3 "$SKILL_DIR/beats.py" script.txt --target 30     # timed beat sheet before you shoot
 ```
 
 ## Before you write
 
-1. Read `~/.claude/instagram/voice.md` if it exists. That is the user's voice
+1. Read `$IG_STATE_DIR/voice.md` if it exists. That is the user's voice
    profile: how they talk on camera, what they never say, who they are talking
    to. If it does not exist, ask for **three of their own reels**, transcribe or
    read them, infer the voice, and write the file. A script in the wrong voice
@@ -36,7 +43,7 @@ python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
 3. If the idea is thin, do not pad it. Ask one batched question: what happened,
    to whom, and what did it cost or return. A Reel needs one specific true
    thing. Get it before writing.
-4. If `~/.claude/instagram/swipe.md` exists, read it. `/ig-viral` writes that
+4. If `$IG_STATE_DIR/swipe.md` exists, read it. `/ig-viral` writes that
    file, and it is the user's own evidence about which formulas are working in
    their niche right now. It beats the defaults in this file.
 
@@ -64,8 +71,11 @@ three formulas that genuinely fit it, and write the spoken line plus the
 on-screen line for each. Different formulas, not three rewrites of one.
 
 **2. Score them.** Put the three spoken lines in a file, one per line, and run
-`hookscore.py`. Show the user the ranking. If the top one is under 50, you do
-not have the hook yet and no amount of editing fixes that.
+`hookscore.py`. Show the user the ranking. Treat it as a filter, not a judge:
+anything under 50 has a real defect (a greeting, a preamble, nothing concrete)
+and should be rewritten. Above 50 the score cannot tell a good hook from a
+great one. Its own test put it barely above a coin flip at that, so do not
+throw away a hook the user believes in because it scored 62 instead of 78.
 
 **3. Write the script** on the winning hook. Plain spoken language, the way the
 user actually talks. Contractions. Short lines. No sentence they would have to
@@ -75,7 +85,8 @@ rehearse.
 a hook past 3 seconds, any beat over 4 seconds, a run of beats with nothing
 concrete in them, no loop. Re-run until it is clean.
 
-**5. Humanize it.** Run the script through `/ig-human` before showing it. A
+**5. Style-check it.** Run the script through `/ig-style` before showing it,
+passing the user's own CTA with `--protect` so it is never edited. A
 written-sounding line is obvious the moment someone says it out loud.
 
 **6. Print the block.** The script in a fenced block, the on-screen text as a
@@ -86,15 +97,27 @@ REEL READY
 hook:       #3 Nobody Tells You, scored 86 STRONG
 length:     28.4s across 9 beats at 165 wpm
 on-screen:  6 cards
-humanizer:  4 artefacts stripped, human score 81 PASS
+style:      4 changes made, style score 81 PASS
 caption:    run /ig-caption next
 
 Reply "yes" to log it, or tell me what to change.
 ```
 
-**7. Never publish.** This skill produces a script. The user shoots it and
-posts it. On "yes", append to `~/.claude/instagram/log.md` with the date, the
-hook formula used and the first line, so `/ig-audit` has a history later.
+**7. Test the top two hooks for real.** If two hooks both cleared 50, suggest
+shooting the opening twice and posting both as **Trial Reels** (Instagram's
+option, for professional accounts, that shows a Reel to non-followers first).
+Compare hold at 3 seconds and sends after a day or two, then share the winner
+to followers. That is the only hook test that measures what matters.
+
+**8. Never publish.** This skill produces a script. The user shoots it and
+posts it. On "yes", append one line to `$IG_STATE_DIR/reel-log.md` in this
+format, so `/ig-audit` has a history later:
+
+```
+| 2026-09-16 | #5 Time Collapse | trial: yes | Proposals used to take me five hours. |
+```
+
+If `$IG_STATE_DIR` is a git repo, commit the change.
 
 ## On-screen text is a separate script
 

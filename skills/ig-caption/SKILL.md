@@ -10,11 +10,18 @@ description: >-
 
 # ig-caption
 
+> **Paths.** `$SKILL_DIR` is this skill's own folder (Claude Code shows it as
+> the skill's base directory when the skill loads). `$IG_STATE_DIR` is the
+> user's state folder: the `IG_STATE_DIR` environment variable if it is set,
+> otherwise `~/.claude/instagram`. Ideally it is a git repo, so commit after
+> writing to it. On claude.ai, where files do not persist between chats, ask
+> the user to paste `voice.md` and hand back any file you would have written.
+
 One tool lives in this folder and it runs:
 
 ```bash
-python3 caption.py caption.txt
-python3 caption.py caption.txt --keywords "client proposals,agency pricing"
+python3 "$SKILL_DIR/caption.py" caption.txt
+python3 "$SKILL_DIR/caption.py" caption.txt --keywords "client proposals,agency pricing"
 ```
 
 It prints the caption the way the feed prints it: the first 125 characters in a
@@ -78,7 +85,7 @@ that reads normally. "Client proposals" as words in line three, not
 Ask for two or three of those terms, then pass them to the linter:
 
 ```bash
-python3 caption.py draft.txt --keywords "client proposals,agency pricing"
+python3 "$SKILL_DIR/caption.py" draft.txt --keywords "client proposals,agency pricing"
 ```
 
 ## Rules
@@ -100,8 +107,9 @@ python3 caption.py draft.txt --keywords "client proposals,agency pricing"
 
 1. Decide Job A or Job B and say which.
 2. Draft it.
-3. Run `/ig-human` on it. Captions are short, so slop is louder here than
-   anywhere else in the pack.
+3. Run `/ig-style` on it, with the caption's one ask passed as `--protect` so
+   the cleaner never edits the call to action. Captions are short, so stock
+   wording is louder here than anywhere else in the pack.
 4. Run `caption.py` with the user's search terms. Fix every FAIL. Decide on
    every WARN out loud rather than silently.
 5. Print the copy-ready block, then the receipt:

@@ -9,15 +9,24 @@ description: >-
 
 # ig-plan
 
+> **Paths.** `$SKILL_DIR` is this skill's own folder (Claude Code shows it as
+> the skill's base directory when the skill loads). `$IG_STATE_DIR` is the
+> user's state folder: the `IG_STATE_DIR` environment variable if it is set,
+> otherwise `~/.claude/instagram`. Ideally it is a git repo, so commit after
+> writing to it. On claude.ai, where files do not persist between chats, ask
+> the user to paste `voice.md` and hand back any file you would have written.
+
 The control room. Everything else in this pack executes; this decides what gets
 executed. Run it once a week, on the same day.
 
 ## Input
 
-If `~/.claude/instagram/voice.md`, `swipe.md` and `log.md` exist, read them.
-The swipe file is the user's own evidence from `/ig-viral` about which formulas
+If `voice.md`,
+`swipe.md`, `reel-log.md` and `engage-log.md` exist there, read them. The
+swipe file is the user's own evidence from `/ig-viral` about which formulas
 are landing in their niche right now, and it outranks anything in this file.
-The log stops the plan repeating a theme from the last fortnight.
+The reel log stops the plan repeating a theme from the last fortnight, and the
+engagement log stops the round hitting the same accounts every week.
 
 If they do not exist, ask for four things and write them down:
 
@@ -95,6 +104,6 @@ ENGAGE  (5 reach / 3 peers / 2 buyers)
 Say "write Tuesday" and I will draft it.
 ```
 
-Write the plan to `~/.claude/instagram/plan.md` so the other skills can read
+Write the plan to `$IG_STATE_DIR/plan.md` so the other skills can read
 it. Nothing is scheduled or posted anywhere. This is a plan and the user runs
 it.

@@ -9,6 +9,13 @@ description: >-
 
 # ig-comment
 
+> **Paths.** `$SKILL_DIR` is this skill's own folder (Claude Code shows it as
+> the skill's base directory when the skill loads). `$IG_STATE_DIR` is the
+> user's state folder: the `IG_STATE_DIR` environment variable if it is set,
+> otherwise `~/.claude/instagram`. Ideally it is a git repo, so commit after
+> writing to it. On claude.ai, where files do not persist between chats, ask
+> the user to paste `voice.md` and hand back any file you would have written.
+
 Commenting is the highest-leverage twenty minutes on Instagram and the easiest
 to do badly. A comment near the top of a reel with 40,000 views is seen by more
 people than most accounts' own posts, and it is the one place where a stranger
@@ -61,7 +68,7 @@ Pick by what the post actually is. Never default to type 1.
 ## Output
 
 Give **two options of different types**, labelled, plus one line on which you
-would post and why. Run both through `/ig-human` first: comments are short, so
+would post and why. Run both through `/ig-style` first: comments are short, so
 an em dash or a stock phrase is proportionally louder than it is in a caption.
 
 ```
@@ -82,7 +89,8 @@ Post the first. It concedes something and it has a number in it.
 
 For an engagement round, ask for the 5 to 10 posts as pasted text in one
 message, return one comment each in a single block, and keep a running note in
-`~/.claude/instagram/log.md` of who has been commented on this week.
+`$IG_STATE_DIR/engage-log.md` of who has been commented on this week, one line
+per comment: `| 2026-09-16 | @handle | 6 Receipt |`.
 Commenting on the same three accounts every day is visible and it looks like
 exactly what it is.
 

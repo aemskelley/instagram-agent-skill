@@ -21,7 +21,7 @@ If you only have `followers`, leave median out and the script says so.
 
 Usage
   python3 swipe.py captured.tsv
-  python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
+  python3 swipe.py captured.tsv --out "${IG_STATE_DIR:-$HOME/.claude/instagram}/swipe.md"
   python3 swipe.py captured.tsv --json
 """
 
@@ -33,11 +33,15 @@ import statistics
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HOOKS = os.path.join(HERE, "..", "ig-reel", "hooks.json")
+# hooks.json and hookscore.py live in ig-reel. A standalone package (the
+# claude.ai zip built by scripts/package.py) carries copies next to this file.
+_REEL = HERE if os.path.exists(os.path.join(HERE, "hooks.json")) \
+    else os.path.join(HERE, "..", "ig-reel")
+HOOKS = os.path.join(_REEL, "hooks.json")
 WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
 
 try:                                              # optional: score the hooks too
-    sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
+    sys.path.insert(0, _REEL)
     from hookscore import run as score_hook       # noqa: E402
 except Exception:                                 # ig-viral copied on its own
     score_hook = None

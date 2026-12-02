@@ -1,6 +1,7 @@
 # voice.md
 
-Copy this to `~/.claude/instagram/voice.md` and fill it in. Every skill in the
+Copy this to your state folder (`$IG_STATE_DIR/voice.md`, or
+`~/.claude/instagram/voice.md` if that is not set) and fill it in. Every skill in the
 pack reads it. Ten minutes here is the difference between scripts you shoot and
 scripts you rewrite.
 
@@ -65,3 +66,5 @@ never invent one, so if this section is empty, every draft comes back with
 - **My keyword CTA, if I use one:** (one word, sayable, no spaces)
 - **What the keyword sends them:**
 - **Where my link goes:**
+- **Phrases the style checker must never change:** (your CTA, catchphrases,
+  brand names. `/ig-style` passes these to `clean.py --protect`.)

@@ -9,6 +9,13 @@ description: >-
 
 # ig-carousel
 
+> **Paths.** `$SKILL_DIR` is this skill's own folder (Claude Code shows it as
+> the skill's base directory when the skill loads). `$IG_STATE_DIR` is the
+> user's state folder: the `IG_STATE_DIR` environment variable if it is set,
+> otherwise `~/.claude/instagram`. Ideally it is a git repo, so commit after
+> writing to it. On claude.ai, where files do not persist between chats, ask
+> the user to paste `voice.md` and hand back any file you would have written.
+
 Carousels are the highest-dwell format on the grid, because a swipe is an
 interaction and a scroll is not. They also get a second chance: Instagram can
 show a carousel again starting from a later slide to someone who did not engage
@@ -62,13 +69,18 @@ LAST      CTA       one action. Save, comment a keyword, or follow. One.
 
 ## Building the files
 
-Instagram wants 1080x1350 (4:5), JPEG or PNG, up to 20 items. Build it as HTML
-and print each slide:
+Instagram wants 1080x1350 (4:5), JPEG or PNG, up to 20 items. A PDF cannot be
+uploaded. Build it as HTML, one `<section>` per slide, then render each section
+to its own PNG with the tool in this folder:
 
 ```bash
-# one <section> per slide, 1080x1350, page-break-after: always
-# then Chrome headless --print-to-pdf, or any HTML-to-image you already use
+python3 "$SKILL_DIR/render.py" slides.html              # -> slides/slide-01.png ...
+python3 "$SKILL_DIR/render.py" slides.html --out ./export
 ```
+
+It needs Playwright for Python (`pip install playwright && python3 -m
+playwright install chromium`). It warns if a slide is not exactly 1080x1350 or
+if there are more than 20.
 
 Write the HTML with `width:1080px; height:1350px`, a single accent colour, and
 type no smaller than 32px, because this is read on a phone at a third of its
@@ -82,7 +94,7 @@ seconds and edit before anything is rendered. Then the **caption**, which for a
 carousel is Job B in `/ig-caption`: the caption is doing work here, because the
 cover has already used its six words.
 
-Run both through `/ig-human`. Build the files only after the user approves the
+Run both through `/ig-style`. Build the files only after the user approves the
 copy.
 
 ```
